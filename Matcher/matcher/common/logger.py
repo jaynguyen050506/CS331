@@ -3,7 +3,10 @@ import datetime
 import logging
 import os
 
-from tensorboardX import SummaryWriter
+try:
+    from tensorboardX import SummaryWriter
+except ImportError:
+    SummaryWriter = None
 import torch
 
 
@@ -12,7 +15,9 @@ class AverageMeter:
     def __init__(self, dataset):
         self.benchmark = dataset.benchmark
         self.class_ids_interest = [ int(i.split('-')[0]+'00'+i.split('-')[1]) for i in dataset.class_ids] if dataset.benchmark=='dis' else dataset.class_ids  
-        self.class_ids_interest = torch.tensor(self.class_ids_interest).cuda()
+        self.class_ids_interest = torch.tensor(self.class_ids_interest)
+        if torch.cuda.is_available():
+            self.class_ids_interest = self.class_ids_interest.cuda()
 
         if self.benchmark == 'pascal':
             self.nclass = 20
@@ -112,7 +117,7 @@ class Logger:
         logging.getLogger('').addHandler(console)
 
         # Tensorboard writer
-        cls.tbd_writer = SummaryWriter(os.path.join(cls.logpath, 'tbd/runs'))
+        cls.tbd_writer = SummaryWriter(os.path.join(cls.logpath, 'tbd/runs')) if SummaryWriter is not None else None
 
         # Log arguments
         logging.info('\n:=========== Few-shot Seg. with Matcher ===========')

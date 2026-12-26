@@ -7,7 +7,16 @@ import torch.nn.functional as F
 import torch
 import PIL.Image as Image
 import numpy as np
-from detectron2.structures.masks import *
+import pycocotools.mask as mask_util
+try:
+    from detectron2.structures.masks import polygons_to_bitmask
+except ImportError:
+    def polygons_to_bitmask(polygons, height, width):
+        if not polygons:
+            return np.zeros((height, width), dtype=bool)
+        polys = [np.asarray(p, dtype=np.float64).ravel() for p in polygons]
+        rles = mask_util.frPyObjects(polys, height, width)
+        return mask_util.decode(mask_util.merge(rles)).astype(bool)
 
 
 class DatasetPACOPart(Dataset):

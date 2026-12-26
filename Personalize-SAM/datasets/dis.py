@@ -61,8 +61,8 @@ class DatasetDIS(Dataset):
 
     def build_class_ids(self):
         nclass_trn = self.nclass
-        class_ids_trn = [i.split('/')[-1] for i in glob.glob(os.path.join(self.base_path, 'Train/im/*-*'))]
-        class_ids_test = [i.split('/')[-1] for i in glob.glob(os.path.join(self.base_path, 'Test/im/*-*'))]
+        class_ids_trn = [os.path.basename(i) for i in glob.glob(os.path.join(self.base_path, 'Train/im/*-*'))]
+        class_ids_test = [os.path.basename(i) for i in glob.glob(os.path.join(self.base_path, 'Test/im/*-*'))]
         
         if sorted(class_ids_trn) == sorted(class_ids_test):
             return sorted(class_ids_trn)
@@ -74,7 +74,7 @@ class DatasetDIS(Dataset):
             file_list = {}
             # 'x-*' 형식의 모든 디렉토리 내 파일 경로 추가
             for dir_path in glob.glob(pattern):
-                class_code = dir_path.split('/')[-1]
+                class_code = os.path.basename(dir_path)
                 file_list[class_code] = []
                 if os.path.isdir(dir_path):
                     files_in_dir = [os.path.join(dir_path, f) for f in os.listdir(dir_path) if os.path.isfile(os.path.join(dir_path, f))]
