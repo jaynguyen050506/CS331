@@ -1,4 +1,4 @@
-# VAR: Rethinking Test-Time Prompt Refinement via Verification and Rectification for In-Context Visual Segmentation
+# Verified Negative Prompting and Rank-Aggregation for Test-Time Refinement in In-Context Segmentation
 
 Official implementation of **VAR (Verify-And-Rectify)**, a training-free, closed-loop test-time prompt refinement framework for in-context visual segmentation.
 
